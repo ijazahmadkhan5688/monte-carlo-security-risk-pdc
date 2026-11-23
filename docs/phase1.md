@@ -19,6 +19,10 @@ python3 tests/test_cli.py
 
 The self-test checks deterministic seeds, remainder batches, reversed batch execution order, zero frequency/loss, single-trial behavior, known summary statistics, invalid input, and analytical expected loss. The CLI test checks invalid arguments and recomputes statistics from exported samples for all three scenarios. The analytical test allows six estimated Monte Carlo standard errors; it is not a proof of model calibration.
 
+![Compilation and correctness tests passing on the project laptop](evidence/phase1_build_tests.png)
+
+*Figure 1. Sequential C++ compilation and successful correctness checks: 11 internal checks, 9 invalid-input cases, and exported-output checks for all three scenarios.*
+
 ## Run
 
 ```bash
@@ -68,6 +72,16 @@ Median statistics time was 0.000606013, 0.006987749 and 0.078030359 seconds resp
 At 1,000,000 trials, modeled mean annual loss was PKR 155,557.83, p95 was PKR 348,607.04, and the sample proportion exceeding PKR 200,000 was 0.296884. These are outputs under synthetic assumptions, not calibrated forecasts. The same seed was repeated for timing, so identical risk values across repetitions are expected.
 
 The benchmark records source commit `faa1d9bea7aee70dcc8c803225e3de2bec0792ba` with a clean working tree at the initial metadata capture. The recorded source SHA-256 matches the tested sequential.cpp. The stored self_test.txt confirms 11 internal checks. The laptop terminal additionally showed all 9 CLI rejection cases and exported-output checks for three scenarios passing. No OpenMP/MPI performance result is claimed at this phase.
+
+## Screenshots of execution and measurements
+
+![Sequential simulation output and benchmark runs](evidence/phase1_simulation_benchmark.png)
+
+*Figure 2. Example phishing simulation with 10,000 trials, followed by five benchmark repetitions for each of the three problem sizes. The example run at the top is separate from the benchmark repetitions; its timing is not the benchmark median.*
+
+![CSV summary of measured baseline timings](evidence/phase1_timing_summary.png)
+
+*Figure 3. Saved timing summary for 10,000, 100,000 and 1,000,000 trials. The table above presents these measurements in a readable format. Original CSV files are retained in results/phase1_local/.*
 
 ## Reproduce laptop measurements
 
