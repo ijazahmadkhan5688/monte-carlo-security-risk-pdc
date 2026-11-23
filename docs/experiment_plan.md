@@ -23,4 +23,4 @@ Weak-scaling efficiency = T(1, n) / T(p, p*n).
 
 ## Evidence to retain
 
-Raw timing repetitions, configuration, seed, compiler/library versions, machine details, thread/rank placement, correctness logs, and commit identifier. Discuss startup, communication, memory use, load imbalance and serial aggregation. Performance results will be collected during implementation; Phase 0 contains no measurements.
+Raw timing repetitions, configuration, seed, compiler/library versions, machine details, thread/rank placement, correctness logs, and commit identifier. Discuss startup, communication, memory use, load imbalance and serial aggregation. Phase 1 sequential measurements are retained in [results/phase1_local](../results/phase1_local/), with the measured baseline and refined mapping in [the Phase 1 report](phase1.md). OpenMP/MPI measurements will be collected in later phases. Phase 0 remains the original planning milestone.

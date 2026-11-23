@@ -1,5 +1,24 @@
 # Phase 1 — Sequential baseline
 
+**Project:** Monte Carlo Security-Risk Simulation  
+**Course:** Parallel and Distributed Computing Lab — BS CYS-V-B  
+**Submitted to:** Muhammad Ahmad Nawaz
+
+| Team member | Roll number | Role |
+|---|---|---|
+| Moeez Azhar Satti | 241542 | Team lead; baseline and integration |
+| Muhammad Yaseen | 241540 | OpenMP and correctness |
+| Ijaz Ahmad Khan | 241530 | MPI and experimental documentation |
+
+## Phase 1 deliverables
+
+| Required item | Submitted evidence |
+|---|---|
+| Working sequential implementation | [C++17 source](../src/sequential.cpp), [CLI tests](../tests/test_cli.py), and Figure 1 |
+| Documented build and run instructions | Build and correctness checks, Run, and Reproduce laptop measurements sections below |
+| Wall-clock measurements for at least three sizes | [Raw repetitions](../results/phase1_local/raw_timings.csv), [summary](../results/phase1_local/summary.csv), [environment](../results/phase1_local/environment.json), and Figures 2–3 |
+| Refined parallelization plan | Refined decomposition and mapping section below |
+
 ## Status and environment
 
 The sequential C++17 implementation was compiled and tested on the project laptop. Initial timings for three problem sizes were collected on 23 November 2026 and committed in results/phase1_local/. This report covers the Phase 1 deliverables: code, build/run instructions, wall-clock baseline measurements and refined parallelization plan.
@@ -50,6 +69,16 @@ All values are illustrative classroom inputs, not sourced incident measurements.
 Each trial samples rate lambda, then K ~ Poisson(lambda), then K independent incident severities. The loss is their sum. It represents one possible year, not a claim about the next year. Incidents and severity are independent conditional on the inputs. Bounded triangular distributions do not capture unbounded extreme losses.
 
 For fixed lambda, expected annual loss is lambda times mean severity. The self-test uses lambda=2 and severity 10,000/20,000/30,000 PKR, giving an analytical expectation of 40,000 PKR.
+
+## Sequential algorithm
+
+1. Validate the scenario, trial count and batch size; allocate an array of N annual losses.
+2. Visit batches in increasing batch-ID order and initialize each batch's random generator from the master seed and batch ID.
+3. For each trial in the batch, sample the incident rate, draw the Poisson incident count, and sum the sampled incident losses.
+4. Store the annual loss at the trial's global index.
+5. After all batches finish, calculate the mean, median, p95 and threshold-exceedance proportion.
+
+With a fixed expected incident count, simulation cost is approximately O(N); sorting for exact quantiles is O(N log N). The loss array and sorted copy use O(N) memory.
 
 ## Reproducibility
 
@@ -116,6 +145,14 @@ Existing output directories are not overwritten. For a deliberate second run use
 - **Resources:** primary 1/2/4 worker comparisons; 8-worker experiment uses logical processors. Single-laptop MPI tests message passing, not multi-node scalability.
 - **Correctness:** reconstruct arrays in batch order and compare against sequential samples; allow documented tolerances for floating-point aggregates. Check no omitted/duplicate batches, including a partial final batch.
 - **Bottlenecks:** RNG setup, variable event counts, MPI transfer, root memory, and serial quantile sorting. Separate compute and statistics timing makes these costs visible.
+
+### Concrete batch mapping for the parallel versions
+
+For N trials and batch size B, the number of batches is M = ceil(N/B). Batch b covers global trial indices from b*B to min((b+1)*B, N), excluding the upper endpoint. With B = 1,000, the measured workloads contain 10, 100 and 1,000 batches.
+
+OpenMP will assign these batch IDs to threads and write directly into the corresponding shared-array slices. For the initial MPI version with p ranks, rank r will own the contiguous batch interval [floor(r*M/p), floor((r+1)*M/p)). Each rank will allocate only its local trial range, then rank 0 will gather these ranges in global order using counts and displacements. Ranks with no assigned batches will send zero elements. This mapping handles both uneven batch counts and a shorter final batch.
+
+Phase 2 will implement OpenMP first and compare 1, 2 and 4 threads against the sequential baseline, with 8 threads as an additional logical-processor experiment. The comparison will retain the same inputs, batch IDs and timing boundaries. MPI remains planned for the full parallel suite.
 
 ## AI assistance and project work
 

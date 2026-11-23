@@ -32,9 +32,9 @@ Our project will estimate annual financial losses for synthetic cybersecurity sc
 
 ## Model and sequential algorithm
 
-For each simulated year, we will sample an incident rate from a triangular distribution, an incident count from a Poisson distribution with that rate, and a triangular monetary loss for each incident. The sum gives the annual loss. A year with no incidents has zero loss. Inputs will use incidents per year and PKR.
+For each simulated year, the sequential implementation samples an incident rate from a triangular distribution, an incident count from a Poisson distribution with that rate, and a triangular monetary loss for each incident. The sum gives the annual loss. A year with no incidents has zero loss. Inputs use incidents per year and PKR.
 
-We will repeat this process for N years, then calculate the mean, median, 95th percentile and probability of exceeding a selected loss threshold. Scenario inputs will be synthetic assumptions, not measured incident data.
+It repeats this process for N years, then calculates the mean, median, 95th percentile and probability of exceeding a selected loss threshold. Scenario inputs are synthetic assumptions, not measured incident data.
 
 The sequential and parallel implementations will use the same simulation kernel and fixed batch plan. Each batch will have its own generator and reproducible seed derived from the master seed and batch ID. Random streams will not be shared between threads.
 
@@ -73,7 +73,7 @@ The sequential baseline was measured on Kali GNU/Linux 2026.2 under WSL2, using 
 - Speedup = sequential time / parallel time; efficiency = speedup / worker count.
 - Compare matching simulation-and-collection timing regions; exclude plotting and file export. Record startup overhead separately where measured.
 
-Correctness checks will compare indexed simulation outputs for the same seed and batch plan in the same software environment, with documented tolerances for aggregate floating-point differences. We will also test invalid inputs, zero rate/loss, remainder batches and analytical expected loss.
+Correctness checks will compare indexed simulation outputs for the same seed and batch plan in the same software environment, with documented tolerances for aggregate floating-point differences. The sequential tests already cover invalid inputs, zero rate/loss, remainder batches and analytical expected loss.
 
 ## Repository layout
 
