@@ -16,9 +16,15 @@ Private repository: https://github.com/ijazahmadkhan5688/monte-carlo-security-ri
 
 All members will review the design and understand both parallel implementations.
 
-## Phase 0 status
+## Phase 1 status
 
-This milestone defines our project scope, sequential algorithm, parallelization strategies and experiment plan. Implementation and performance measurements are planned for the following phases.
+The sequential C++17 simulator, correctness tests and initial laptop timing results are available. See [Phase 1 implementation and report](docs/phase1.md) for the algorithm, build/run instructions, timing protocol and refined OpenMP/MPI mapping plan. Phase 0 scope documents remain historical planning records.
+
+| Trials | Repeats | Median simulation (s) | Min (s) | Max (s) | Sample SD (s) | Median full process (s) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 10,000 | 5 | 0.001638435 | 0.001489631 | 0.001699836 | 0.000084182 | 0.003886883 |
+| 100,000 | 5 | 0.015306925 | 0.014919917 | 0.015696833 | 0.000284786 | 0.024630924 |
+| 1,000,000 | 5 | 0.145593296 | 0.144491973 | 0.147613039 | 0.001220151 | 0.226185110 |
 
 ## Objective
 
@@ -53,7 +59,7 @@ Independent simulated years can run concurrently. Increasing the trial count and
 | Host OS | Windows 11 Pro, 64-bit, version 26H2 |
 | OS build | 26300.9974 |
 
-We plan to use Ubuntu under WSL2, GCC with C++17/OpenMP support and Open MPI. Installation and exact tool versions will be documented during implementation. Both primary parallel versions will be tested on this computer. Multi-node experiments depend on lab access.
+The sequential baseline was measured on Kali GNU/Linux 2026.2 under WSL2, using G++ 16.2.0 and Python 3.14.7. WSL reports 8 logical CPUs and 7.7 GiB RAM available to the Linux VM; the Windows host has 16 GB installed. OpenMP and MPI implementations are planned for later phases; multi-node experiments depend on lab access.
 
 ## Experiment plan
 
@@ -71,14 +77,28 @@ Correctness checks will compare indexed simulation outputs for the same seed and
 
 ## Repository layout
 
-- `docs/`: scope pack, hardware record and experiment plan.
-- `src/`: implementation planned for Phases 1–3.
-- `tests/`: planned correctness checks.
-- `results/`: experimental measurements to be collected in later phases.
+- `docs/`: scope pack, hardware record, experiment plan and Phase 1 report.
+- `src/sequential.cpp`: sequential model, CLI and internal self-tests.
+- `tests/test_cli.py`: invalid-input and exported-result checks.
+- `scripts/benchmark_sequential.py`: local timing and metadata collection.
+- `results/phase1_local/`: actual laptop measurements and environment record.
 
 ## Build and run
 
-Phase 0 contains planning documents only. Phase 1 will introduce the sequential source code and tested build/run instructions.
+```bash
+mkdir -p build
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic src/sequential.cpp -o build/sequential
+python3 tests/test_cli.py
+./build/sequential --scenario phishing --trials 10000 --seed 42 --batch-size 1000
+```
+
+The original measurements are committed. To collect a new set without overwriting them:
+
+```bash
+python3 scripts/benchmark_sequential.py --out results/phase1_run2
+```
+
+See [docs/phase1.md](docs/phase1.md) for timing boundaries and interpretation.
 
 ## Planned branches and tags
 
@@ -90,7 +110,7 @@ Milestone tags will be `phase0-scope`, `phase1-baseline`, `phase2-openmp` and `p
 
 We will use synthetic data, avoid conducting attacks or exposing private information, cite adapted code and ideas, and report experimental results honestly.
 
-We used ChatGPT to help draft and organize the project scope, explore implementation approaches and prepare the initial documentation. Our team is responsible for reviewing the design, implementing the code, testing correctness and reporting the experimental results.
+ChatGPT assisted with drafting the scope, sequential code, tests, benchmark script and documentation. The baseline was compiled, tested and benchmarked on the project laptop; the measured outputs are retained in results/phase1_local/. Our team is responsible for reviewing the implementation and explaining the model, tests and measurements.
 
 ## References
 

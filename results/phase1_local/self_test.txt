@@ -1,0 +1,1 @@
+PASS: 11 checks (reproducibility, partial batch, batch order, seeds, zero rate, zero loss, single trial, summaries, invalid batch, invalid range, analytical mean).
