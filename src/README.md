@@ -1,5 +1,5 @@
-# Planned source directory
-Phase 1: sequential simulation and shared model.
-Phase 2: OpenMP driver.
-Phase 3: MPI driver and any required hybrid.
-No executable implementation is included in Phase 0.
+# Source code
+
+`sequential.cpp` implements the Phase 1 C++17 simulation, command-line interface and internal correctness checks. See ../docs/phase1.md for build/run instructions and synthetic scenario parameters.
+
+OpenMP and MPI versions are planned for later phases.
