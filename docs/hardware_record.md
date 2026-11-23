@@ -14,9 +14,14 @@ Recorded from the project computer on 22 November 2026.
 | OS build | 26300.9974 |
 | Virtualization | Enabled |
 
-## Planned development environment
+## Phase 1 execution environment — 23 November 2026
 
-Ubuntu under WSL2, GCC with C++17 and OpenMP support, and Open MPI. Installation and version information will be recorded when the development environment is configured. These packages are planned rather than claimed as already installed.
+- Kali GNU/Linux 2026.2 under WSL2 (selected instead of the initially proposed Ubuntu).
+- G++ 16.2.0; C++17 with `-O2 -Wall -Wextra -Wpedantic`.
+- Python 3.14.7; Git 2.53.0 reported during setup.
+- WSL-visible resources: 8 logical CPUs and 7.7 GiB memory; host installed RAM remains 16 GB.
+- Kernel and detailed measurements: ../results/phase1_local/environment.json.
+- MPI installation and parallel execution are planned for later phases.
 
 ## Benchmark conditions
 
