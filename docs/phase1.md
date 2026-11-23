@@ -2,9 +2,9 @@
 
 ## Status and environment
 
-The sequential C++17 implementation is available on `feature/sequential`. Measurements for submission must be collected on the project laptop; results from a different machine must not be presented as that laptop's results.
+The sequential C++17 implementation was compiled and tested on the project laptop. Initial timings for three problem sizes were collected on 23 November 2026 and committed in results/phase1_local/. This report covers the Phase 1 deliverables: code, build/run instructions, wall-clock baseline measurements and refined parallelization plan.
 
-The environment selected during setup is **Kali Linux under WSL2**, replacing the proposed Ubuntu environment in Phase 0. The laptop setup screenshots show G++ 16.2.0, Git 2.53.0 and Python 3.14.7. Record runtime-visible CPU/memory and software details with the benchmark script.
+The execution environment is **Kali GNU/Linux 2026.2 under WSL2**, replacing the proposed Ubuntu setup. The project laptop uses an Intel Core i7-8550U (4 cores / 8 logical processors), 16 GB host RAM and Windows 11 Pro. The recorded Linux VM exposes 8 logical CPUs and 7.7 GiB RAM. Compiler: G++ 16.2.0; Python: 3.14.7; flags: `-std=c++17 -O2 -Wall -Wextra -Wpedantic`. Full runtime metadata is in results/phase1_local/environment.json.
 
 ## Build and correctness checks
 
@@ -53,17 +53,33 @@ Batches contain 1,000 trials by default. Each batch uses `mt19937_64` initialize
 
 The median and p95 use linear interpolation at position q*(N-1) in sorted samples. The exceedance probability uses strictly greater than the scenario threshold. P95 is a modeled percentile, not a confidence interval or maximum loss.
 
-## Collect laptop measurements
+## Measured baseline results
+
+| Trials | Repeats | Median simulation (s) | Min (s) | Max (s) | Sample SD (s) | Median full process (s) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 10,000 | 5 | 0.001638435 | 0.001489631 | 0.001699836 | 0.000084182 | 0.003886883 |
+| 100,000 | 5 | 0.015306925 | 0.014919917 | 0.015696833 | 0.000284786 | 0.024630924 |
+| 1,000,000 | 5 | 0.145593296 | 0.144491973 | 0.147613039 | 0.001220151 | 0.226185110 |
+
+These medians were recomputed from the 15 raw timing rows and agree with summary.csv. A tenfold increase in trials increased median core time by approximately 9.34x and 9.51x, consistent with approximately linear simulation cost over this range. This is workload growth, not parallel speedup. The smallest case lasts only about 1.6 ms, so overhead and scheduling noise matter. Larger workloads may be useful for later scaling experiments.
+
+Median statistics time was 0.000606013, 0.006987749 and 0.078030359 seconds respectively. Sorting for sample quantiles adds a significant serial cost and is excluded from core simulation time but included in full-process time. Full-process medians include launch, summary and captured output; they are not isolated startup costs.
+
+At 1,000,000 trials, modeled mean annual loss was PKR 155,557.83, p95 was PKR 348,607.04, and the sample proportion exceeding PKR 200,000 was 0.296884. These are outputs under synthetic assumptions, not calibrated forecasts. The same seed was repeated for timing, so identical risk values across repetitions are expected.
+
+The benchmark records source commit `faa1d9bea7aee70dcc8c803225e3de2bec0792ba` with a clean working tree at the initial metadata capture. The recorded source SHA-256 matches the tested sequential.cpp. The stored self_test.txt confirms 11 internal checks. The laptop terminal additionally showed all 9 CLI rejection cases and exported-output checks for three scenarios passing. No OpenMP/MPI performance result is claimed at this phase.
+
+## Reproduce laptop measurements
 
 Keep the laptop connected to power, use consistent power settings and close unrelated heavy applications. Run:
 
 ```bash
-python3 scripts/benchmark_sequential.py
+python3 scripts/benchmark_sequential.py --out results/phase1_run2
 ```
 
 This runs one warm-up per size, followed by five measured repetitions at 10,000, 100,000 and 1,000,000 trials. Inputs, seed and batch size are fixed. Repeating the same seed isolates timing variation rather than estimating uncertainty from independent model runs.
 
-It writes `results/phase1_local/` containing:
+The committed original run is in `results/phase1_local/`; the command above writes a separate `results/phase1_run2/` with:
 
 - `raw_timings.csv`: all repetitions, assumptions and risk summaries.
 - `summary.csv`: median, min, max and sample standard deviation of core time.
@@ -89,4 +105,4 @@ Existing output directories are not overwritten. For a deliberate second run use
 
 ## AI assistance and project work
 
-ChatGPT assisted with drafting the sequential code, test cases, benchmark script and documentation. The team will run and review these files, interpret the results and explain the algorithm. No project-laptop benchmark measurements are included by default. Phase 0 remains the original scope milestone.
+ChatGPT assisted with drafting the sequential code, test cases, benchmark script and documentation. The code was compiled, checked and benchmarked on the project laptop, and the actual measured outputs are retained. The team is responsible for reviewing and explaining the implementation and results. Phase 0 remains the original scope milestone.
