@@ -16,17 +16,19 @@ Private repository: https://github.com/ijazahmadkhan5688/monte-carlo-security-ri
 
 All members will review the design and understand both parallel implementations.
 
-## Phase 2 development status
+## Phase 2 status
 
-The OpenMP implementation is available on `feature/openmp`. See [the Phase 2 report and run instructions](docs/phase2.md). Both programs share the model and driver. Development checks pass; laptop benchmark results and screenshot evidence are pending. Phase 2 is not yet ready for submission.
+The OpenMP implementation, laptop correctness evidence and preliminary performance results are complete. See [the Phase 2 report](docs/phase2.md) for side-by-side results, all thread counts, timing ranges, limitations and three original screenshots.
+
+The laptop run on 5 December 2026 contains 100 timings and 48 exact sequential/OpenMP comparisons. At 1,000,000 trials, 8 threads achieved 3.247× core speedup (40.59% efficiency); at 10,000 trials, 8 threads were slower than sequential. Raw results are in [results/phase2_local](results/phase2_local/). Phase 1 files remain historical evidence.
 
 ```bash
 bash scripts/build_phase2.sh
 python3 tests/test_openmp.py
-python3 scripts/benchmark_openmp.py
+python3 scripts/benchmark_openmp.py --out results/phase2_run2
 ```
 
-The benchmark collects a fresh sequential baseline alongside 1/2/4/8-thread OpenMP timings. Existing Phase 1 measurements are preserved.
+Use a new output directory for any repeat experiment. The benchmark measures a fresh sequential baseline alongside 1/2/4/8-thread OpenMP timings.
 
 ## Phase 1 status
 
