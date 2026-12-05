@@ -1,0 +1,11 @@
+PASS: 11 checks (reproducibility, partial batch, batch order, seeds, zero rate, zero loss, single trial, summaries, invalid batch, invalid range, analytical mean).
+PASS: OpenMP edge cases and exact sample equality with 1 threads.
+PASS: 11 checks (reproducibility, partial batch, batch order, seeds, zero rate, zero loss, single trial, summaries, invalid batch, invalid range, analytical mean).
+PASS: OpenMP edge cases and exact sample equality with 2 threads.
+PASS: 11 checks (reproducibility, partial batch, batch order, seeds, zero rate, zero loss, single trial, summaries, invalid batch, invalid range, analytical mean).
+PASS: OpenMP edge cases and exact sample equality with 4 threads.
+PASS: 11 checks (reproducibility, partial batch, batch order, seeds, zero rate, zero loss, single trial, summaries, invalid batch, invalid range, analytical mean).
+PASS: OpenMP edge cases and exact sample equality with 8 threads.
+PASS: 48 sequential/OpenMP comparisons; all exported losses and summaries match exactly.
+PASS: 1, 2, 4, 8 actual threads; 3 scenarios; partial batches; nondefault seed/batch; 5 invalid thread options.
+Saved side-by-side comparisons: results/phase2_local/correctness.csv
