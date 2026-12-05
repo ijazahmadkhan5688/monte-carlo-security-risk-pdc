@@ -1,0 +1,107 @@
+{
+  "utc_time": "2026-12-05T12:35:50.924450+00:00",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.7",
+  "visible_logical_cpus": 8,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "compiler": {
+    "command": [
+      "g++",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "g++ (Debian 16.2.0-1) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "cpu": {
+    "command": [
+      "lscpu"
+    ],
+    "returncode": 0,
+    "stdout": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  8\nOn-line CPU(s) list:                     0-7\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz\nCPU family:                              6\nModel:                                   142\nThread(s) per core:                      2\nCore(s) per socket:                      4\nSocket(s):                               1\nStepping:                                10\nMicrocode version:                       0xffffffff\nBogoMIPS:                                3984.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp tpr_shadow ept vpid ept_ad fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves vnmi md_clear flush_l1d arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               128 KiB (4 instances)\nL1i cache:                               128 KiB (4 instances)\nL2 cache:                                1 MiB (4 instances)\nL3 cache:                                8 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-7\nVulnerability Gather data sampling:      Unknown: Dependent on hypervisor status\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: VMX disabled\nVulnerability L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable\nVulnerability Mds:                       Mitigation; Clear CPU buffers; SMT Host state unknown\nVulnerability Meltdown:                  Mitigation; PTI\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT Host state unknown\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; IBRS; IBPB conditional; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Unknown: Dependent on hypervisor status\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+    "stderr": ""
+  },
+  "memory": {
+    "command": [
+      "free",
+      "-h"
+    ],
+    "returncode": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:           7.7Gi       554Mi       6.8Gi       4.1Mi       504Mi       7.2Gi\nSwap:          2.0Gi          0B       2.0Gi\n",
+    "stderr": ""
+  },
+  "openmp_runtime": {
+    "command": [
+      "ldd",
+      "build/openmp"
+    ],
+    "returncode": 0,
+    "stdout": "\tlinux-vdso.so.1 (0x00007098effcf000)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007098efc00000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007098efaea000)\n\tlibgomp.so.1 => /usr/lib/x86_64-linux-gnu/libgomp.so.1 (0x00007098eff5a000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007098eff2c000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007098ef8f4000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007098effd1000)\n",
+    "stderr": ""
+  },
+  "git_commit": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "c4ac4ca01fe7bf06f802e4d8073e1466cc68b186\n",
+    "stderr": ""
+  },
+  "git_status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "returncode": 0,
+    "stdout": "?? results/phase2_local/\n",
+    "stderr": ""
+  },
+  "source_sha256": {
+    "src/README.md": "d0cf2fd70d5e04ec5056b4fefafed0b2a900762bebbf2d7af3415e86e532b7f1",
+    "src/driver.hpp": "1bbbb8ddcf7a92ff057dd0e90303e4a81e0cc5d1a404cc516ee5ae5eaf5efc79",
+    "src/model.hpp": "5a1e12069726389822647c78aea3ec38460ff7b620c2f14e5958d0de694a310a",
+    "src/openmp.cpp": "9ca251d75d96c4fb5fd45ebd72df59615ffddce5c2d8939c77784cd2c859f092",
+    "src/parallel.hpp": "558d406e7b188ea5d34f10b4a052ddb96b2f52870d0f5d846b8be9085d3925e3",
+    "src/sequential.cpp": "da9e734e0461b1cfce9ff15440c4ca3fcd357b3a8d668c12200712d2abfd38d4",
+    "scripts/build_phase2.sh": "c44a432464bc10a5f32669b953a4a907911bb926d4eaf20561e1ff053936ef75",
+    "/home/kali/projects/monte-carlo-security-risk-pdc/scripts/benchmark_openmp.py": "8b47a3b4cbae4e3b0ac68a90a887da95f28f4569ed3bb3bf3367bbc37808bbd5",
+    "tests/test_cli.py": "d85c9b3e4333f2c632bf2a946549af92fefed728072a827390499489f3ded354",
+    "tests/test_openmp.py": "7ddc30a3a127520650b2b2033e6694faad6f0f7cd2959a12a504ae5b46d7c5bb"
+  },
+  "binary_sha256": {
+    "build/sequential": "ef33524faff61933b9f679c54012e40f716ffb3256ab03ddb8bd5af11e652fb5",
+    "build/openmp": "b75ce6ea843ea5f12c5664ce93eff808a977c90c2d2bd91d44bf20d3fd206ae1"
+  },
+  "compiler_flags": "-std=c++17 -O2 -Wall -Wextra -Wpedantic; OpenMP additionally -fopenmp",
+  "openmp_environment": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_PROC_BIND": "close",
+    "OMP_PLACES": "cores"
+  },
+  "sizes": [
+    10000,
+    100000,
+    1000000,
+    10000000
+  ],
+  "threads": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "repeats": 5,
+  "protocol": "One warm-up process per size/mode/thread setting. Each repetition randomizes setting order with seed 2026. Fresh child processes include OpenMP team creation in core timing. Fixed scenario phishing, seed 42, batch 1000. Sequential baseline measured in this session. Statistics and full-process timers are separate."
+}
