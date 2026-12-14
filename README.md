@@ -16,6 +16,21 @@ Private repository: https://github.com/ijazahmadkhan5688/monte-carlo-security-ri
 
 All members will review the design and understand both parallel implementations.
 
+## Phase 3 development status
+
+The full suite adds MPI and hybrid MPI + OpenMP while preserving the sequential and OpenMP versions. See [the Phase 3 draft report](docs/phase3.md) for build instructions, decomposition, timing boundaries, strong/weak scaling and the provisional CP mapping.
+
+Development checks passed 96 exact MPI/hybrid comparisons, distributed edge cases and error handling. A 54-configuration smoke test checked the benchmark workflow; these are development checks, not project-laptop performance measurements. Phase 3 laptop results and screenshots are still pending.
+
+```bash
+sudo apt install openmpi-bin libopenmpi-dev
+bash scripts/build_phase3.sh
+python3 tests/test_distributed.py
+python3 scripts/benchmark_suite.py
+```
+
+The full campaign creates a new `results/phase3_local/` directory, checks all implementations, and collects 270 timed runs. Use a new `--out` directory for a repeat. Existing Phase 1/2 measurements remain unchanged. The demo command is `bash scripts/demo_phase3.sh`.
+
 ## Phase 2 status
 
 The OpenMP implementation, laptop correctness evidence and preliminary performance results are complete. See [the Phase 2 report](docs/phase2.md) for side-by-side results, all thread counts, timing ranges, limitations and three original screenshots.
