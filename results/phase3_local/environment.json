@@ -1,0 +1,192 @@
+{
+  "utc_time": "2026-12-14T16:42:41.790685+00:00",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.7",
+  "visible_logical_cpus": 8,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "compiler": {
+    "command": [
+      "g++",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "g++ (Debian 16.2.0-1) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "mpi_compiler": {
+    "command": [
+      "mpic++",
+      "--showme"
+    ],
+    "returncode": 0,
+    "stdout": "g++ -I/usr/lib/x86_64-linux-gnu/openmpi/include -I/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -L/usr/lib/x86_64-linux-gnu/openmpi/lib -lmpi\n",
+    "stderr": ""
+  },
+  "mpi_version": {
+    "command": [
+      "mpirun",
+      "--version"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "--------------------------------------------------------------------------\nSorry!  You were supposed to get help about:\n    version\nBut I couldn't open the help file:\n    /usr/lib/x86_64-linux-gnu/pmix2/share/pmix/help-schizo-ompi.txt: No such file or directory\n    /usr/lib/x86_64-linux-gnu/prrte3/share/prte/help-schizo-ompi.txt: No such file or directory.\nSorry!\n--------------------------------------------------------------------------\n"
+  },
+  "cpu": {
+    "command": [
+      "lscpu"
+    ],
+    "returncode": 0,
+    "stdout": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  8\nOn-line CPU(s) list:                     0-7\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz\nCPU family:                              6\nModel:                                   142\nThread(s) per core:                      2\nCore(s) per socket:                      4\nSocket(s):                               1\nStepping:                                10\nMicrocode version:                       0xffffffff\nBogoMIPS:                                3984.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti ssbd ibrs ibpb stibp tpr_shadow ept vpid ept_ad fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt xsaveopt xsavec xgetbv1 xsaves vnmi md_clear flush_l1d arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               128 KiB (4 instances)\nL1i cache:                               128 KiB (4 instances)\nL2 cache:                                1 MiB (4 instances)\nL3 cache:                                8 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-7\nVulnerability Gather data sampling:      Unknown: Dependent on hypervisor status\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: VMX disabled\nVulnerability L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable\nVulnerability Mds:                       Mitigation; Clear CPU buffers; SMT Host state unknown\nVulnerability Meltdown:                  Mitigation; PTI\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT Host state unknown\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; IBRS; IBPB conditional; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI SW loop, KVM SW loop\nVulnerability Srbds:                     Unknown: Dependent on hypervisor status\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+    "stderr": ""
+  },
+  "memory": {
+    "command": [
+      "free",
+      "-h"
+    ],
+    "returncode": 0,
+    "stdout": "               total        used        free      shared  buff/cache   available\nMem:           7.7Gi       570Mi       7.1Gi       4.1Mi       182Mi       7.2Gi\nSwap:          2.0Gi          0B       2.0Gi\n",
+    "stderr": ""
+  },
+  "git_commit": {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "390bd46adbf5be4294b206d84f150477fd30ab66\n",
+    "stderr": ""
+  },
+  "git_status": {
+    "command": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "returncode": 0,
+    "stdout": "?? results/phase3_local/\n?? scripts/__pycache__/\n",
+    "stderr": ""
+  },
+  "source_sha256": {
+    "src/README.md": "d0cf2fd70d5e04ec5056b4fefafed0b2a900762bebbf2d7af3415e86e532b7f1",
+    "src/distributed.hpp": "77f531422dd352b7a75f7d7fd8ee5475c4a9cd262ae187e9ed669914b4437a91",
+    "src/driver.hpp": "1bbbb8ddcf7a92ff057dd0e90303e4a81e0cc5d1a404cc516ee5ae5eaf5efc79",
+    "src/hybrid.cpp": "7398b44be335fd6b0f187e589c6b6c0f08b8fa3ecbc7f01a41fc4f93ce27bf23",
+    "src/model.hpp": "5a1e12069726389822647c78aea3ec38460ff7b620c2f14e5958d0de694a310a",
+    "src/mpi.cpp": "87738858daabf58bf5fe132a0089f71d06c8bb27cd886da2590d7ac782a2b5ce",
+    "src/mpi_driver.hpp": "6b82428c659a8dc176b42cfa75425a3b768ab1615e5aa79499cb28f66dcca18d",
+    "src/openmp.cpp": "9ca251d75d96c4fb5fd45ebd72df59615ffddce5c2d8939c77784cd2c859f092",
+    "src/parallel.hpp": "558d406e7b188ea5d34f10b4a052ddb96b2f52870d0f5d846b8be9085d3925e3",
+    "src/sequential.cpp": "da9e734e0461b1cfce9ff15440c4ca3fcd357b3a8d668c12200712d2abfd38d4",
+    "scripts/benchmark_openmp.py": "8b47a3b4cbae4e3b0ac68a90a887da95f28f4569ed3bb3bf3367bbc37808bbd5",
+    "scripts/benchmark_sequential.py": "bf5bf9d85f646c2e81a3970c54f6e4e7bae89bef22429bcabaa2f3360156ae0b",
+    "scripts/benchmark_suite.py": "cf9d9fd183111a5197b3d9b558c601e0744b32b6af0dec9ff5dbbeec48e1255c",
+    "scripts/build_phase2.sh": "c44a432464bc10a5f32669b953a4a907911bb926d4eaf20561e1ff053936ef75",
+    "scripts/build_phase3.sh": "183d745d163143787e5d2c4a7a04467c90becb7550ab9eef96bc3374a66f2883",
+    "scripts/demo_phase3.sh": "a282d9b356e7e57fd12b29903bf62b367a082010b399089bb8d734e0607f5205",
+    "scripts/suite_common.py": "22a68b431a4ea653037011aae60e0fde86822352208d2a93c928fa7ce1a0d4a1",
+    "tests/README.md": "970bcf8b06f5ba5a8c11e683859de3f0f48e137ebf5cf3bb0b203e3b169f8698",
+    "tests/test_cli.py": "d85c9b3e4333f2c632bf2a946549af92fefed728072a827390499489f3ded354",
+    "tests/test_distributed.py": "da4c0ddca002a78075cf8f27bfb06d6920af68a9c3075616fd73ab374f4b6bc4",
+    "tests/test_openmp.py": "7ddc30a3a127520650b2b2033e6694faad6f0f7cd2959a12a504ae5b46d7c5bb"
+  },
+  "binary_sha256": {
+    "sequential": "ef33524faff61933b9f679c54012e40f716ffb3256ab03ddb8bd5af11e652fb5",
+    "openmp": "b75ce6ea843ea5f12c5664ce93eff808a977c90c2d2bd91d44bf20d3fd206ae1",
+    "mpi": "c21b06c840c5602a44d5812c3a7b1c5cd629787ef7b62ced3740aaea6b9f2db0",
+    "hybrid": "c0309ef378bd6ca5d8717a6873dd79d235816a0d1ba918f1886ae69d7d6b03f7"
+  },
+  "openmp_environment": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_PLACES": "cores"
+  },
+  "mpi_launch": "mpirun --oversubscribe --bind-to none -np R; Open MPI required",
+  "compiler_flags": "C++17 -O2 -Wall -Wextra -Wpedantic; -fopenmp for OpenMP/hybrid",
+  "settings": [
+    [
+      "sequential",
+      1,
+      1
+    ],
+    [
+      "openmp",
+      1,
+      1
+    ],
+    [
+      "openmp",
+      1,
+      2
+    ],
+    [
+      "openmp",
+      1,
+      4
+    ],
+    [
+      "openmp",
+      1,
+      8
+    ],
+    [
+      "mpi",
+      1,
+      1
+    ],
+    [
+      "mpi",
+      2,
+      1
+    ],
+    [
+      "mpi",
+      4,
+      1
+    ],
+    [
+      "mpi",
+      8,
+      1
+    ],
+    [
+      "hybrid",
+      1,
+      2
+    ],
+    [
+      "hybrid",
+      2,
+      2
+    ],
+    [
+      "hybrid",
+      4,
+      2
+    ],
+    [
+      "hybrid",
+      2,
+      4
+    ]
+  ],
+  "strong_sizes": [
+    100000,
+    1000000,
+    10000000
+  ],
+  "weak_trials_per_worker": 100000,
+  "repeats": 5,
+  "smoke_only": false,
+  "protocol": "One warm-up process per configuration. Reproducibly shuffled configurations per repetition (seed 2026). Fresh child processes. Core MPI timing is maximum rank duration from after initial barrier through allocation, computation and Gatherv; excludes MPI initialization, initial broadcast, timing reduction and root statistics. Full-process timing includes launcher and finalization. Sequential/OpenMP measure allocation, computation and indexed storage."
+}

@@ -1,0 +1,23 @@
+PASS: 5 distributed edge cases with 1 ranks and 1 threads/rank.
+PASS: 5 distributed edge cases with 2 ranks and 1 threads/rank.
+PASS: 5 distributed edge cases with 4 ranks and 1 threads/rank.
+PASS: 5 distributed edge cases with 8 ranks and 1 threads/rank.
+PASS: 5 distributed edge cases with 1 ranks and 2 threads/rank.
+PASS: 5 distributed edge cases with 2 ranks and 2 threads/rank.
+PASS: 5 distributed edge cases with 4 ranks and 2 threads/rank.
+PASS: 5 distributed edge cases with 2 ranks and 4 threads/rank.
+PASS: all MPI/hybrid layouts, scenario=phishing, trials=1, batch=1000
+PASS: all MPI/hybrid layouts, scenario=phishing, trials=2501, batch=1000
+PASS: all MPI/hybrid layouts, scenario=phishing, trials=10000, batch=1000
+PASS: all MPI/hybrid layouts, scenario=phishing, trials=2053, batch=127
+PASS: all MPI/hybrid layouts, scenario=ransomware, trials=1, batch=1000
+PASS: all MPI/hybrid layouts, scenario=ransomware, trials=2501, batch=1000
+PASS: all MPI/hybrid layouts, scenario=ransomware, trials=10000, batch=1000
+PASS: all MPI/hybrid layouts, scenario=ransomware, trials=2053, batch=127
+PASS: all MPI/hybrid layouts, scenario=dos, trials=1, batch=1000
+PASS: all MPI/hybrid layouts, scenario=dos, trials=2501, batch=1000
+PASS: all MPI/hybrid layouts, scenario=dos, trials=10000, batch=1000
+PASS: all MPI/hybrid layouts, scenario=dos, trials=2053, batch=127
+PASS: 96 exact MPI/hybrid comparisons, 14 invalid CLI cases, and root export failure.
+PASS: empty ranks, partial batches, multiple seeds, zero-rate/zero-loss and actual worker counts.
+Saved side-by-side evidence: results/phase3_local/distributed_correctness.csv
