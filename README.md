@@ -16,20 +16,14 @@ Private repository: https://github.com/ijazahmadkhan5688/monte-carlo-security-ri
 
 All members will review the design and understand both parallel implementations.
 
-## Phase 3 development status
+## Phase 3 & Phase 4 Final Status
 
-The full suite adds MPI and hybrid MPI + OpenMP while preserving the sequential and OpenMP versions. See [the Phase 3 draft report](docs/phase3.md) for build instructions, decomposition, timing boundaries, strong/weak scaling and the provisional CP mapping.
+All four implementations (Sequential, OpenMP, MPI, and Hybrid MPI + OpenMP) are complete, verified, and benchmarked on the project laptop (`results/phase3_local/`). See [the Phase 3 report](docs/phase3.md) and [the Final Report](docs/final_report.md) for full results, trade-offs, and CP mapping.
 
-Development checks passed 96 exact MPI/hybrid comparisons, distributed edge cases and error handling. A 54-configuration smoke test checked the benchmark workflow; these are development checks, not project-laptop performance measurements. Phase 3 laptop results and screenshots are still pending.
-
-```bash
-sudo apt install openmpi-bin libopenmpi-dev
-bash scripts/build_phase3.sh
-python3 tests/test_distributed.py
-python3 scripts/benchmark_suite.py
-```
-
-The full campaign creates a new `results/phase3_local/` directory, checks all implementations, and collects 270 timed runs. Use a new `--out` directory for a repeat. Existing Phase 1/2 measurements remain unchanged. The demo command is `bash scripts/demo_phase3.sh`.
+- **Build all 4 executables:** `bash scripts/build_phase3.sh` (requires `g++` and `openmpi-bin libopenmpi-dev`)
+- **Run all correctness suites:** `python3 tests/test_cli.py && python3 tests/test_openmp.py && python3 tests/test_distributed.py`
+- **Live side-by-side demo:** `bash scripts/demo_phase3.sh`
+- **Full strong/weak scaling campaign (270 runs):** `python3 scripts/benchmark_suite.py --out results/phase3_run2`
 
 ## Phase 2 status
 

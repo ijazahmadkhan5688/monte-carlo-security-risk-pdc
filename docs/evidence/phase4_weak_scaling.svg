@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" style="background:#ffffff;font-family:Arial,sans-serif">
+<text x="380.0" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">Weak Scaling Efficiency (100,000 trials/worker)</text>
+<line x1="75" y1="355.0" x2="570" y2="355.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65" y="359.0" text-anchor="end" font-size="11" fill="#444">0</text>
+<line x1="75" y1="313.3" x2="570" y2="313.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65" y="317.3" text-anchor="end" font-size="11" fill="#444">25</text>
+<line x1="75" y1="271.7" x2="570" y2="271.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65" y="275.7" text-anchor="end" font-size="11" fill="#444">50</text>
+<line x1="75" y1="230.0" x2="570" y2="230.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65" y="234.0" text-anchor="end" font-size="11" fill="#444">75</text>
+<line x1="75" y1="188.3" x2="570" y2="188.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65" y="192.3" text-anchor="end" font-size="11" fill="#444">100</text>
+<line x1="75" y1="146.7" x2="570" y2="146.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65" y="150.7" text-anchor="end" font-size="11" fill="#444">125</text>
+<line x1="75" y1="105.0" x2="570" y2="105.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65" y="109.0" text-anchor="end" font-size="11" fill="#444">150</text>
+<line x1="75" y1="63.3" x2="570" y2="63.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65" y="67.3" text-anchor="end" font-size="11" fill="#444">175</text>
+<line x1="75.0" y1="55" x2="75.0" y2="355" stroke="#f3f4f6" stroke-width="1"/>
+<text x="75.0" y="373" text-anchor="middle" font-size="11" fill="#444">1</text>
+<line x1="145.7" y1="55" x2="145.7" y2="355" stroke="#f3f4f6" stroke-width="1"/>
+<text x="145.7" y="373" text-anchor="middle" font-size="11" fill="#444">2</text>
+<line x1="287.1" y1="55" x2="287.1" y2="355" stroke="#f3f4f6" stroke-width="1"/>
+<text x="287.1" y="373" text-anchor="middle" font-size="11" fill="#444">4</text>
+<line x1="570.0" y1="55" x2="570.0" y2="355" stroke="#f3f4f6" stroke-width="1"/>
+<text x="570.0" y="373" text-anchor="middle" font-size="11" fill="#444">8</text>
+<rect x="75" y="55" width="495" height="300" fill="none" stroke="#333" stroke-width="1.2"/>
+<text x="322.5" y="405" text-anchor="middle" font-size="12" fill="#222">Total Workers (Ranks x Threads)</text>
+<text x="20" y="205.0" text-anchor="middle" font-size="12" fill="#222" transform="rotate(-90 20 205.0)">Weak Efficiency (%)</text>
+<path d="M75.0,188.3 L145.7,188.3 L287.1,188.3 L570.0,188.3" fill="none" stroke="#888888" stroke-width="2.2" stroke-dasharray="6,4"/>
+<line x1="585" y1="75" x2="610" y2="75" stroke="#888888" stroke-width="2.5" stroke-dasharray="6,4"/>
+<text x="616" y="79" font-size="12" fill="#222">Ideal</text>
+<path d="M75.0,188.3 L145.7,220.6 L287.1,261.3 L570.0,302.4" fill="none" stroke="#1f77b4" stroke-width="2.2"/>
+<circle cx="75.0" cy="188.3" r="4" fill="#1f77b4"/>
+<circle cx="145.7" cy="220.6" r="4" fill="#1f77b4"/>
+<circle cx="287.1" cy="261.3" r="4" fill="#1f77b4"/>
+<circle cx="570.0" cy="302.4" r="4" fill="#1f77b4"/>
+<line x1="585" y1="99" x2="610" y2="99" stroke="#1f77b4" stroke-width="2.5"/>
+<text x="616" y="103" font-size="12" fill="#222">OpenMP</text>
+<path d="M75.0,188.3 L145.7,73.8 L287.1,236.3 L570.0,281.9" fill="none" stroke="#d62728" stroke-width="2.2"/>
+<circle cx="75.0" cy="188.3" r="4" fill="#d62728"/>
+<circle cx="145.7" cy="73.8" r="4" fill="#d62728"/>
+<circle cx="287.1" cy="236.3" r="4" fill="#d62728"/>
+<circle cx="570.0" cy="281.9" r="4" fill="#d62728"/>
+<line x1="585" y1="123" x2="610" y2="123" stroke="#d62728" stroke-width="2.5"/>
+<text x="616" y="127" font-size="12" fill="#222">MPI</text>
+<path d="M145.7,188.3 L287.1,240.0 L570.0,234.8" fill="none" stroke="#2ca02c" stroke-width="2.2"/>
+<circle cx="145.7" cy="188.3" r="4" fill="#2ca02c"/>
+<circle cx="287.1" cy="240.0" r="4" fill="#2ca02c"/>
+<circle cx="570.0" cy="234.8" r="4" fill="#2ca02c"/>
+<line x1="585" y1="147" x2="610" y2="147" stroke="#2ca02c" stroke-width="2.5"/>
+<text x="616" y="151" font-size="12" fill="#222">Hybrid (2xN/4x2)</text>
+</svg>
